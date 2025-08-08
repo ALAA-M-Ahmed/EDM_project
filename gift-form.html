@@ -1,0 +1,125 @@
+<?php
+session_start();
+
+// لو المستخدم مش مسجل دخوله، نرجعه على صفحة تسجيل الدخول
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit();
+}
+?>
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>طلب هدية دعائية</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #fce4ff, #fde8ff);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    h2, label {
+      color: #960E88;
+    }
+    .form-box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 800px;
+      margin: 40px auto;
+    }
+    button {
+      background-color: #960E88;
+      border: none;
+    }
+    button:hover {
+      background-color: #7a0e6e;
+    }
+    .logo-bar {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- اللوجو -->
+  <div class="container mt-3 d-flex align-items-center logo-bar">
+    <img src="لوجو.png" alt="EDM Logo" width="100" class="me-3">
+    <h4 class="mb-0" style="color:#960E88">EDM Advertising</h4>
+  </div>
+  <hr>
+
+  <!-- نموذج الطلب -->
+  <div class="form-box">
+    <h2 class="text-center mb-4">طلب هدية دعائية</h2>
+
+    <form action="#" method="post" enctype="multipart/form-data">
+      
+      <!-- المقاس -->
+      <div class="mb-3">
+        <label for="size">اكتب المقاس المطلوب:</label>
+        <input type="text" id="size" name="size" class="form-control" placeholder="مثلاً: 10x15 سم">
+      </div>
+
+      <!-- عدد النسخ -->
+      <div class="mb-3">
+        <label for="copies">عدد النسخ:</label>
+        <input type="number" id="copies" name="copies" min="1" class="form-control" placeholder="مثلاً: 100">
+      </div>
+
+      <!-- نوع الطباعة -->
+      <div class="mb-3">
+        <label for="printType">نوع الطباعة:</label>
+        <select id="printType" name="printType" class="form-select">
+          <option value="pens">أقلام</option>
+          <option value="mug">مج</option>
+          <option value="deskset">طقم مكتب</option>
+          <option value="keychain">ميدالية</option>
+          <option value="flash">فلاشة</option>
+          <option value="mouse">ماوس</option>
+          <option value="cap">كاب</option>
+          <option value="tshirt">تيشرتات</option>
+          <option value="bottle">زجاجة استانلس</option>
+          <option value="crystal">شهادة كريستالة</option>
+          <option value="other">أخرى</option>
+        </select>
+      </div>
+
+      <!-- نوع الخامة -->
+      <div class="mb-3">
+        <label for="material">نوع الخامة:</label>
+        <select id="material" name="material" class="form-select">
+          <option value="acrylic">أكليرك</option>
+          <option value="wood">خشب</option>
+          <option value="metal">معدن</option>
+        </select>
+      </div>
+
+      <!-- رفع ملف -->
+      <div class="mb-3">
+        <label for="fileUpload">ارفع ملف/صورة:</label>
+        <input type="file" id="fileUpload" name="fileUpload" class="form-control">
+      </div>
+
+      <!-- الملاحظات -->
+      <div class="mb-3">
+        <label for="notes">ملاحظات إضافية:</label>
+        <textarea id="notes" name="notes" rows="3" class="form-control" placeholder="أي تفاصيل أخرى..."></textarea>
+      </div>
+
+      <!-- تسجيل صوتي (تجريبي) -->
+      <div class="mb-4">
+        <label>تسجيل صوتي (اختياري):</label><br>
+        <button type="button" class="btn btn-secondary mt-2" disabled>🎤 تسجيل صوت غير مفعّل</button>
+        <small class="d-block text-muted mt-1">هذه الميزة سيتم تفعيلها لاحقًا</small>
+      </div>
+
+      <!-- زر الإرسال -->
+      <button type="submit" class="btn btn-primary w-100 text-white">إرسال الطلب</button>
+    </form>
+  </div>
+
+</body>
+</html>

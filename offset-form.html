@@ -1,0 +1,140 @@
+<?php
+session_start();
+
+// لو المستخدم مش مسجل دخوله، نرجعه على صفحة تسجيل الدخول
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit();
+}
+?>
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>طلب طباعة أوفست</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #fce4ff, #fde8ff);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      direction: rtl;
+    }
+    .form-box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 800px;
+      margin: 40px auto;
+    }
+    h2, label {
+      color: #960E88;
+      text-align: center;
+    }
+    button {
+      background-color: #960E88;
+      border: none;
+    }
+    button:hover {
+      background-color: #7a0e6e;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-box">
+    <h2>طلب خدمة طباعة أوفست</h2>
+
+    <form action="#" method="post" enctype="multipart/form-data">
+
+      <!-- المقاس -->
+      <div class="mb-3">
+        <label for="size">المقاس:</label>
+        <input type="text" id="size" name="size" class="form-control" placeholder="مثلاً: A4 أو 20x30">
+      </div>
+
+      <!-- عدد النسخ -->
+      <div class="mb-3">
+        <label for="copies">عدد النسخ:</label>
+        <input type="number" id="copies" name="copies" class="form-control" placeholder="مثلاً: 100">
+      </div>
+
+      <!-- نوع الطباعة -->
+      <div class="mb-3">
+        <label for="printType">نوع الطباعة:</label>
+        <select id="printType" name="printType" class="form-select" onchange="toggleOtherPrint(this)">
+          <option value="كبات">كبات</option>
+          <option value="مجّات">مجّات</option>
+          <option value="دفاتر">دفاتر</option>
+          <option value="أقلام">أقلام</option>
+          <option value="كروت">كروت</option>
+          <option value="برشرات">برشرات</option>
+          <option value="مجلات">مجلات</option>
+          <option value="مفكرات">مفكرات</option>
+          <option value="دورات مستندية">دورات مستندية</option>
+          <option value="فلاير">فلاير</option>
+          <option value="other">أخرى</option>
+        </select>
+        <input type="text" id="otherPrint" name="otherPrint" class="form-control mt-2 hidden" placeholder="اذكر نوع الطباعة الأخرى">
+      </div>
+
+      <!-- نوع الخامة -->
+      <div class="mb-3">
+        <label for="material">نوع الخامة:</label>
+        <select id="material" name="material" class="form-select">
+          <option value="فوم">فوم</option>
+          <option value="أكليرك">أكليرك</option>
+          <option value="كلادن">كلادن</option>
+          <option value="خشب">خشب</option>
+          <option value="المونيوم">المونيوم</option>
+          <option value="PVC">PVC</option>
+          <option value="فيليكس">فيليكس</option>
+          <option value="ماش">ماش</option>
+          <option value="أعلام">أعلام</option>
+          <option value="فينيل">فينيل</option>
+          <option value="سيسرو">سيسرو</option>
+        </select>
+      </div>
+
+      <!-- إرفاق ملف -->
+      <div class="mb-3">
+        <label for="attachment">ارفق ملف أو صورة:</label>
+        <input type="file" id="attachment" name="attachment" class="form-control">
+      </div>
+
+      <!-- الملاحظات -->
+      <div class="mb-3">
+        <label for="notes">ملاحظات إضافية:</label>
+        <textarea id="notes" name="notes" class="form-control" rows="3" placeholder="اكتب أي تفاصيل إضافية أو ملاحظات..."></textarea>
+      </div>
+
+    
+       <!-- تسجيل صوتي (تجريبي) -->
+      <div class="mb-4">
+        <label>تسجيل صوتي (اختياري):</label><br>
+        <button type="button" class="btn btn-secondary mt-2" disabled>🎤 تسجيل صوت غير مفعّل</button>
+        <small class="d-block text-muted mt-1">هذه الميزة سيتم تفعيلها لاحقًا</small>
+      </div>
+      <button type="submit" class="btn btn-primary w-100 text-white">إرسال الطلب</button>
+
+    </form>
+  </div>
+
+  <script>
+    function toggleOtherPrint(select) {
+      const otherInput = document.getElementById('otherPrint');
+      if (select.value === 'other') {
+        otherInput.classList.remove('hidden');
+      } else {
+        otherInput.classList.add('hidden');
+      }
+    }
+  </script>
+
+</body>
+</html>
+
